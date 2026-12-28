@@ -15,6 +15,7 @@ function rewriteAssetBase(base: string): Plugin {
       return code
         .replaceAll('"/assets/', `"${prefix}/assets/`)
         .replaceAll("'/assets/", `'${prefix}/assets/`)
+        .replaceAll('`/assets/', `\`${prefix}/assets/`)
         .replaceAll('url(/assets/', `url(${prefix}/assets/`);
     },
     transformIndexHtml(html) {
